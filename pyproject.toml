@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hinglishguard"
+version = "0.1.0"
+description = "Prompt injection and jailbreak detection for Hindi, Roman Hindi and Hinglish"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vaishnavi Chauhan" }]
+dependencies = ["numpy", "pandas", "scikit-learn", "langdetect"]
+
+[project.optional-dependencies]
+model = ["torch", "transformers>=4.46"]
+research = ["torch", "transformers>=4.46", "datasets", "accelerate", "sentencepiece", "protobuf", "google-genai", "matplotlib"]
+api = ["fastapi", "uvicorn", "torch", "transformers>=4.46"]
+dev = ["pytest", "ruff", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
